@@ -1,24 +1,18 @@
 # Rivella
 
-Multi-tenant SaaS for service businesses. A client writes to the business's Telegram bot, and an assistant on the Claude API answers questions, checks free slots and books the visit. It runs in production for several businesses, including a sim-racing club.
-
-**Live:** [rivella.app](https://rivella.app) (admin panel)
+AI assistant for service businesses, built as a multi-tenant SaaS. A client wrote to the business's Telegram bot, and an assistant on the Claude API answered questions and booked the visit. It ran in production at one business, a sim-racing club, in 2026.
 
 <p align="center">
   <img src="docs/chat-demo.gif" width="360" alt="Telegram chat: the assistant quotes a price, collects the client's name and phone, and sends a booking request">
 </p>
 
-Screenshots show a demo business with sample data. The chat replies come from the live bot.
+Screenshots show a demo business with sample data.
 
-## What the assistant does
+## What the assistant did
 
-- Answers questions from the business's knowledge base, using PostgreSQL full-text search.
-- Checks real-time availability and creates bookings through the YClients API.
-- Collects the client's name and phone and qualifies the lead.
-- Sends a reminder before the visit and a follow-up after it.
-- Hands the conversation to a human manager when it can't help.
-
-Each business gets its own bot, its own booking account and its own settings (system prompt, knowledge base, pricing). They all share one deployment. A new business is added from the superadmin panel without a redeploy.
+- Answered clients in Telegram from the business's knowledge base, using PostgreSQL full-text search.
+- Qualified leads and booked appointments through the YClients API.
+- Handed the conversation over to a human manager.
 
 ## Admin panel
 
@@ -34,28 +28,26 @@ The knowledge base the assistant answers from:
 
 ![Knowledge base](docs/knowledge.png)
 
-## How it's built
+## How it was built
 
-- The assistant runs a bounded tool-calling loop over 15 tools (availability, booking, rescheduling, promo codes, knowledge search, hand-off to a manager and more), and a validator checks every reply before it goes out.
-- Five scheduled jobs: reminders, post-visit follow-up, no-show detection, abandoned-booking recovery and a daily digest.
-- Multi-tenancy is row-level: every record is scoped by `tenantId`.
-- Architecture decisions are written down as ADRs.
+- Tool calling over 15 tools in a bounded loop. A validator checked every reply before it was sent.
+- Five scheduled automations: reminders, post-visit follow-up, no-show detection, abandoned-booking recovery and a daily digest.
+- Multi-tenant NestJS API with tenant-scoped data, and a Next.js admin.
 
 ## Stack
 
 | Layer | Tech |
 |---|---|
-| API | NestJS, Prisma, PostgreSQL, grammY, Anthropic SDK |
-| Admin | Next.js (App Router), React, Tailwind CSS, Radix UI |
-| Repo | pnpm workspaces, shared TypeScript types package |
+| API | NestJS, Prisma, PostgreSQL, grammY, Claude API |
+| Admin | Next.js, Tailwind CSS, Radix UI |
+| Repo | pnpm workspaces |
 | Delivery | Docker, GitHub Actions, VPS |
 
 ## Testing and delivery
 
-- 138 API tests in Jest.
-- OpenAPI spec generated from the code.
-- GitHub Actions runs the tests, builds Docker images and deploys them to the VPS.
+- 138 API tests in Jest and an OpenAPI spec.
+- GitHub Actions ran the tests, built Docker images and deployed them to a VPS.
 
-I built and deployed it solo.
+I built and ran it solo.
 
 The source is private. I'm happy to walk through the code on a call: chumak.aleksandr96@gmail.com
