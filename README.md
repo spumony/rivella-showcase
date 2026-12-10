@@ -1,6 +1,6 @@
 # Rivella
 
-AI assistant for service businesses, built as a multi-tenant SaaS. A client wrote to the business's Telegram bot, and an assistant on the Claude API answered questions and booked the visit. It ran in production at one business, a sim-racing club, in 2026.
+AI assistant for service businesses, built as a multi-tenant SaaS. A client wrote to the business's Telegram bot, and an assistant on the Claude API answered questions and booked the visit. It ran in production at several businesses, including a sim-racing club, in 2026.
 
 <p align="center">
   <img src="docs/chat-demo.gif" width="360" alt="Telegram chat: the assistant quotes a price, collects the client's name and phone, and sends a booking request">
